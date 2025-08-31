@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>كلية الحياة الجامعية</title>
+  <style>
+    :root{
+      --orange:#FFB766; /* فاتح */
+      --orange-dark:#FF9A2E;
+      --gray:#F3F4F6;
+      --text:#333;
+      --accent:#6B6B6B;
+      --maxw:1100px;
+      --radius:12px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; background:linear-gradient(180deg, #fff 0%, var(--gray) 100%); color:var(--text);}
+    .container{max-width:var(--maxw); margin:24px auto; padding:20px;}
+
+    header{display:flex; align-items:center; justify-content:space-between; gap:16px; background:white; padding:12px 18px; border-radius:14px; box-shadow:0 6px 18px rgba(20,20,20,0.06)}
+    header .brand{display:flex; align-items:center; gap:12px}
+    header h1{font-size:20px; margin:0}
+
+    nav{display:flex; gap:12px}
+    nav a{padding:8px 12px; border-radius:10px; text-decoration:none; color:var(--accent); font-weight:600}
+    nav a.primary{background:var(--orange); color:white}
+
+    .hero{display:grid; grid-template-columns:1fr; gap:18px; align-items:center; margin-top:22px}
+    .card{background:white; padding:18px; border-radius:14px; box-shadow:0 6px 14px rgba(15,15,15,0.05)}
+
+    .about p{line-height:1.8; text-align:justify}
+
+    .register{display:flex; flex-direction:column; gap:12px}
+    .register .note{color:var(--accent); font-weight:600}
+
+    .btn{display:inline-block; padding:12px 18px; border-radius:10px; text-decoration:none; font-weight:700; cursor:pointer}
+    .btn.orange{background:var(--orange-dark); color:white}
+    .btn.ghost{background:transparent; border:2px solid var(--orange); color:var(--orange-dark)}
+
+    footer{margin-top:28px; text-align:center; color:var(--accent)}
+
+    /* app page */
+    #appPage{display:none; padding-top:14px}
+    #appPage.active{display:block}
+
+    .app-box{max-width:720px; margin:18px auto; text-align:center}
+    .app-box p{line-height:1.7}
+
+    /* responsive */
+    @media (min-width:800px){
+      .hero{grid-template-columns:1fr 420px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div>
+          <h1>كلية الحياة الجامعية</h1>
+          <div style="color:var(--accent); font-size:13px">تجربة تعليمية رائدة</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home" class="primary" onclick="showHome(event)">الرئيسية</a>
+        <a href="#about" onclick="scrollToSection(event,'about')">عن الكلية</a>
+        <a href="#register" onclick="scrollToSection(event,'register')">التسجيل</a>
+        <a href="#download" onclick="goToApp(event)">تسجيل استمرارية الطالب/ة</a>
+      </nav>
+    </header>
+
+    <!-- Home / Main -->
+    <main id="homePage">
+      <section class="hero">
+        <div class="card">
+          <h2 style="margin-top:0">مرحبا بكم في كلية الحياة الجامعية</h2>
+          <p style="font-weight:600">كلية حياة الجامعية — تجربة تعليمية ترتكز على الجودة والابتكار، وتهدف لتخريج كوادر متميزة قادرة على مواجهة تحديات سوق العمل.</p>
+
+          <div style="margin-top:14px" class="about" id="about">
+            <h3>عن الكلية</h3>
+            <p>كلية حياة الجامعية تجربة تعليمية رائدة، مبنية على معايير عالمية في التعليم والبحث العلمي، تُمكّن الطلاب من اكتساب خبرة قيّمة تُهيئهم جيدًا لحياتهم العلمية والمهنية. تُقدم الكلية محتوى علميًا متميزًا مرتبطًا باحتياجات التنمية ومتطلبات التوظيف. وقد تبوّأت مكانة رائدة بين نظيراتها من مؤسسات التعليم العالي، محليًا ودوليًا، واكتسبت سمعة طيبة ببرامجها في المجالات الطبية والهندسية وتكنولوجيا المعلومات. وأصبحت كلية حياة الجامعية علامة فارقة من خلال رسالتها في خدمة المجتمع المحلي، وتعزيز علاقاتها مع المؤسسات العلمية والبحثية إقليميًا ودوليًا، لاستقطاب الطلاب المتميزين.</p>
+          </div>
+
+          <div style="margin-top:18px" class="register" id="register">
+            <h3>التسجيل والقبول</h3>
+            <div class="card" style="background:linear-gradient(180deg, #fff 0%, var(--gray) 100%);">
+              <div class="note">سيتم الإعلان عن التسجيلات الجديدة قريبًا</div>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="card">
+          <h3>روابط سريعة</h3>
+          <ul style="padding-left:18px; text-align:right; line-height:2; margin:0">
+            <li>البرامج الأكاديمية</li>
+            <li>القبول والتسجيل</li>
+            <li>خدمات الطالب</li>
+            <li>اتصل بنا</li>
+          </ul>
+
+          <div style="margin-top:18px; text-align:center">
+            <a class="btn orange" onclick="goToApp(event)" href="#download">تسجيل استمرارية الطالب/ة</a>
+          </div>
+        </aside>
+      </section>
+
+      <footer>
+        <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:12px">
+          <div style="text-align:right">
+            <strong>كلية الحياة الجامعية</strong>
+            <div style="font-size:13px; color:var(--accent)">جميع الحقوق محفوظة ©</div>
+          </div>
+          <div style="font-size:13px; color:var(--accent)">البرتقالي الفاتح والرمادي — تصميم أولي</div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- App / Download Page (single-page routing) -->
+    <section id="appPage">
+      <div class="app-box card">
+        <h2 style="margin:8px 0">تطبيق كلية الحياة الجامعية</h2>
+        <p>لقد تم تصميم تطبيق كلية الحياة الجامعية لحصر وجمع الطلاب المتفوقين بسبب الحرب والتسجيلات الجديدة وسيتم إعلان كل ما هو جديد على هذه المنصة.</p>
+
+        <div style="margin-top:18px">
+          <!-- mediafire link provided by user -->
+          <a id="downloadBtn" class="btn orange" href="https://www.mediafire.com/file/2jqktwfxus733w5/Hayyat_univercity.apk/file" target="_blank" rel="noopener">تحميل</a>
+        </div>
+
+        <div style="margin-top:12px">
+          <a class="btn ghost" onclick="showHome(event)" href="#home">العودة للرئيسية</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // simple hash-based single page switching
+    function showHome(e){ if(e) e.preventDefault(); document.getElementById('homePage').style.display='block'; document.getElementById('appPage').classList.remove('active'); window.location.hash='home'; }
+    function goToApp(e){ if(e) e.preventDefault(); document.getElementById('homePage').style.display='none'; document.getElementById('appPage').classList.add('active'); window.location.hash='download'; }
+    function scrollToSection(e, id){ if(e) e.preventDefault(); const el = document.getElementById(id); if(el){ el.scrollIntoView({behavior:'smooth', block:'start'});} }
+
+    // on load handle hash
+    (function(){
+      if(location.hash === '#download' || location.hash === '#app' ){
+        goToApp();
+      } else {
+        showHome();
+      }
+    })();
+  </script>
+</body>
+</html>
